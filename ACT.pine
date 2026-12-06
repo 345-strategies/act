@@ -472,11 +472,13 @@ f_rung(string tf) =>
 // One stream per index at the chart timeframe, read as-is on every bar: at a
 // bar's close the live read and the reloaded read are the same index bar, so
 // history shows what realtime showed. Index windows share the chart's
-// boundaries, with calendar priors served.
+// boundaries, with calendar priors served. lookahead_off: when an index bar's
+// timestamps differ from the chart's (another session or exchange), a
+// historical bar reads the last index bar closed by then, never a later one.
 
 f_index(string sym) =>
     request.security(sym, timeframe.period, [open, high, low, close, high[1], low[1]],
-         barmerge.gaps_off, barmerge.lookahead_on)
+         barmerge.gaps_off, barmerge.lookahead_off)
 
 [ix1_o, ix1_h, ix1_l, ix1_c, ix1_p1h, ix1_p1l] = f_index(ix1_sym)
 [ix2_o, ix2_h, ix2_l, ix2_c, ix2_p1h, ix2_p1l] = f_index(ix2_sym)
